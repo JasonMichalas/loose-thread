@@ -110,6 +110,9 @@ window.loaded=scanned.then(()=>{
   phase.innerText='Fitting the reins'
   // Upload splash, colored strand and loom materials before controls unlock.
   // Warming actual passes includes the clipped mirror shaders and directional shadows.
+  // The stag's first material variant otherwise compiles in the middle of
+  // a canter, where it caused a visible hitch on the first approach.
+  render({...arrive(0,68),s:68,t:.05},'live')
   let events=window.view().q.log
   events.push({t:0,name:'hoof',leg:1,s:194,hx:0,hz:.67,surface:'wet'})
   render({...arrive(0,194),t:.074},'live')
