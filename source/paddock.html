@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Loose Thread · Iona &amp; Bracken</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%2308202b'/%3E%3Cpath d='M12 46C52 66 64 13 32 13C5 13 4 46 26 45C52 43 47 20 31 22C18 23 19 39 31 37L53 55' fill='none' stroke='%23e4c588' stroke-width='4'/%3E%3Cpath fill='%2378c6b8' d='M22 48Q26 41 30 44T42 46L42 49H22Z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--fern:#143b32;--ivory:#fff5d8;--gold:#ffda8b;font-family:Georgia,serif;color:var(--ivory);-webkit-font-smoothing:antialiased}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:var(--fern)}#flight{display:block;width:100vw;height:100dvh}
+button{color:inherit;cursor:pointer;background:none;border:none;padding:0;font:inherit}button:focus-visible{outline:2px solid #fff8cc;outline-offset:3px}[hidden]{display:none!important}
+.ui{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;isolation:isolate}button,nav,.menu{pointer-events:auto}
+#speaker,#hold,#again,#book{font:650 12px/1 system-ui;letter-spacing:.04em}
+#tools,#status{position:absolute;top:max(18px,env(safe-area-inset-top));display:flex;align-items:center;gap:6px;right:max(22px,env(safe-area-inset-right))}
+#status{left:max(22px,env(safe-area-inset-left));right:auto;background:#102e24df;color:var(--gold);border:1px solid #ffdc914a;border-radius:28px;gap:9px;padding:8px 15px;box-shadow:0 3px 13px #29120f2e}
+#status span{font:700 10px/1 system-ui;letter-spacing:.16em;text-transform:uppercase}
+#status i{width:12px;height:12px;transform:rotate(45deg);border:1.55px solid #e8ba74;border-radius:50% 30%}
+#status i.spun{background:#ffdf80;box-shadow:0 0 7px #ffb53b}
+#tools button{background:#153126d9;border:1px solid #f6da9d73;border-radius:23px;padding:10px 14px;min-height:36px}
+#tools button:hover,.link:hover{color:white;background:#193830}
+#ink{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,22,17,.94),rgba(7,21,17,.72) 24%,rgba(7,21,17,.16) 56%,transparent 80%)}
+#start{position:absolute;top:50%;transform:translateY(-50%);left:max(5.1vw,env(safe-area-inset-left));max-width:39vw;width:390px}
+small,.kicker{display:flex;align-items:center;gap:10px;letter-spacing:.238em;font:720 11px/1.26 system-ui;letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(54px,7vw,107px);font-weight:400;line-height:.888;letter-spacing:-.06em;margin:.21em 0 .31em}
+h1 em{font-weight:400;color:#ffdca0}#emblem{width:48px;height:36px}
+p{font-size:clamp(17px,1.42vw,24px);line-height:1.35;margin:0 auto 1em;text-wrap:pretty;color:#fff4d8}
+main .guide{font:500 14px/1.6 system-ui;color:#faf0d7;margin:12px 0 18px}
+.guide div{display:flex;align-items:center;gap:13px;margin-top:3px}.guide b{min-width:76px;font-weight:720;color:#ffd888}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.action,.link{font:bold 14px system-ui;letter-spacing:.015em;border-radius:7px;min-height:44px;padding:12px 19px}
+.action{background:var(--gold);color:#152f24;box-shadow:0 3px 12px #37160d36}.action:hover{background:#fff0c3}
+.link{border:1px solid #ffdba675;color:#ffefce;background:#0e272275}
+#hint{position:absolute;bottom:7.8%;left:50%;transform:translateX(-50%);text-shadow:0 1px 5px #0e2420;display:block;padding:9px 18px;border-radius:22px;background:#10261cea;border:1px solid #ffd7995c;font:620 14px system-ui;white-space:nowrap;letter-spacing:.018em;transition:opacity .119s}
+#controls{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;padding:18px max(21px,env(safe-area-inset-right)) max(17px,env(safe-area-inset-bottom)) max(21px,env(safe-area-inset-left))}
+#controls button{font:660 13px/1.13 system-ui;letter-spacing:.018em;background:#142b25b8;color:#fff2ce;border-radius:100%;border:1px solid #ffde9ea3;min-width:58px;min-height:58px}
+#controls .side{display:flex;align-items:flex-end;gap:7px;pointer-events:none}#controls #gather{width:96px;height:96px;background:#472618b8;border:2px solid #ffdd9e}
+#controls #pad{display:grid;place-items:center;position:relative;width:141px;height:87px;background:#173122ac;border-radius:48px;outline:1px solid #ffe1aa91;outline-offset:-5px;color:#ffe1a3;font-size:23px}#pad i{position:absolute;border-radius:100%;width:26px;height:26px;background:#fff2d6e0;box-shadow:0 4px 11px #1f120a69}
+#controls button.held,#controls #gather.held{background:#efbc69da;color:#162d26}#watching{position:absolute;bottom:6%;right:3.3%;font:670 13px system-ui;border-radius:50px;background:#122e28db;border:1px solid #ffe3a9b5;padding:12px 19px}
+#record{font:560 13px system-ui;letter-spacing:.022em;margin-top:15px;color:#ffde9f}
+#loading{position:fixed;inset:0;background:#112f26;display:flex;justify-content:center;align-items:center;color:#ffdaa3;font-size:clamp(25px,3vw,56px);z-index:7;transition:opacity .32s;pointer-events:none}
+#loading div{text-align:center;font-family:Georgia,serif}#loading div:after{content:'';display:block;margin:20px auto 0;width:180px;height:2px;background:linear-gradient(90deg,transparent,#fbc671,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:draw 1.6s ease infinite alternate}@keyframes draw{from{background-position:left}to{background-position:right}}#loading small{margin-top:16px;text-align:center;display:block;font-size:10px;color:#ffefd2}
+@media(min-width:1200px){.guide div{margin-top:6px}main .guide{margin:21px 0 24px;font-size:15px}}
+@media(max-height:610px) and (orientation:landscape){
+ #start{left:4vw;width:43vw;max-width:none}h1{font-size:clamp(32px,9vh,56px);line-height:1.01;margin:.2em 0}#br{display:none}#emblem{width:31px;height:26px}
+ p{font-size:clamp(13px,3.8vh,19px);margin-bottom:4px}main .guide{font-size:12px;line-height:1.4;margin:11px 0 13px}.guide b{min-width:51px}.guide div{gap:9px}.action,.link{font-size:12px;padding:9px 12px;min-height:36px}#tools,#status{top:9px}#tools{right:12px}#tools button{padding:7px 10px;min-height:31px}#record{margin-top:7px;font-size:11px}#hint{font-size:11px}#controls #gather{width:78px;height:78px}#controls #pad{width:116px;height:74px}#controls button{min-width:48px;min-height:48px;font-size:12px}}
+@media(max-width:610px){#tools{flex-wrap:wrap;justify-content:flex-end;max-width:45vw}#tools button{font-size:10px;padding:8px 7px}}
+@media(orientation:portrait){
+ #ink{background:linear-gradient(0deg,#071d17fb 5%,#071b16d6 31%,#071b1617 76%)}#start{left:6.5vw;max-width:88vw;width:88vw;top:auto;bottom:max(4vh,env(safe-area-inset-bottom));transform:none}h1{font-size:clamp(38px,12vw,65px);margin:10px 0 13px}#br{display:none}p{font-size:16px;margin-bottom:8px}main .guide{font-size:13px;line-height:1.4;margin:12px 0 16px}.guide b{min-width:60px}.action,.link{padding:10px 14px;font-size:13px}#tools{right:10px}#status{left:10px}#tools button{padding:9px 10px;font-size:11px}#status{gap:7px;padding:9px 11px}#status span{font-size:9px}#record{font-size:11px}#hint{bottom:23%}#controls{padding-left:12px;padding-right:12px}#controls #pad{width:108px}#controls #gather{width:76px;height:76px}#controls button{min-width:44px;min-height:44px;font-size:11px}}
+</style>
+<body><canvas id="flight" aria-label="Iona rides Bracken across the moving blankets of the herd"></canvas>
+<main class="ui" id="ui" hidden>
+<div id="ink"></div>
+<div id="status" hidden><span>Seams</span><i></i><i></i><i></i></div>
+<section id="start" class="menu">
+<small><svg id="emblem" viewBox="0 0 50 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><path d="M25 35C-5 41 2 7 28 17S40 45 24 31S9 1 25 3S34 21 24 31S-6 28 10 18S54 18 42 39"/></g></svg><span id="over">The last crossing</span></small>
+<h1 id="title">Loose <br id="br"><em>Thread</em></h1>
+<p id="info">Ride the backs of a moving herd. Catch three gold threads to sew a path for the calf.</p>
+<div class="guide" id="guide"></div>
+<div class="row"><button id="go" class="action">Ride now</button><button id="watch" class="link">Watch the ride</button></div>
+<div id="record" hidden></div></section>
+<nav id="tools"><button id="speaker">Sound on</button><button id="lens" hidden title="Saddle or follow camera (C)" aria-label="Toggle saddle camera">Saddle</button><button id="hold" hidden>Pause</button><button id="again" hidden>Restart</button></nav>
+<div id="controls" hidden><button id="pad" aria-label="Drag to steer">‹　　 ›<i></i></button><div class="side"><button id="slow">Steady</button><button id="fast">Faster</button><button id="gather">Hold<br>Release</button></div></div>
+<button id="watching" hidden>Take the reins · T</button><div id="hint" hidden aria-live="polite"></div></main>
+<div id="loading"><div>Loose <i>Thread</i><small>Preparing the herd</small></div></div>
+<script>window.loaded=new Promise((yes,no)=>requestAnimationFrame(()=>setTimeout(()=>{try{ /*APP*/
+ Promise.resolve(window.loaded).then(yes,no)}catch(e){document.querySelector('#loading small').innerText='Could not start the ride • '+e.message; no(e)}
+},25)))</script></body></html>

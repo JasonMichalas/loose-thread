@@ -1,0 +1,4 @@
+node_modules/
+source/index.html
+source/*.jpg
+source/*.png
