@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,mat,group,mesh,pane,pi,tau,sin,cos,mix,clamp,sat,seeded,paint,noise,fade,bump,thread,oval,bake,rod,drum,box} from './foundry.js'
 import {shape,sweep,point,link} from './workshop.js'
 import {grid} from './forms.js'
@@ -54,7 +55,7 @@ export function unpick(world,renderer,horse){
      attr.setXYZ(index,x-dx,h-dy,z);attr.setXYZ(index+1,x+dx,h+dy,z)
     }
   }
-  attr.needsUpdate=true;g.computeVertexNormals()
+  attr.needsUpdate=true;refresh(g)
  }
 }
 

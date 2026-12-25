@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,group,mat,mesh,pi,tau,sin,cos,sat,mix,clamp,fade,bump,box,oval,drum,rod,thread,paint,bake,seeded} from './foundry.js'
 import {grid,tor,coin,spun,along} from './forms.js'
 import {shape,link,sweep,point} from './workshop.js'
@@ -63,8 +64,42 @@ function flyaways(root,locks,steps,count,tail=false){
      P.setXYZ(v+1,x+width,h+width*dx,z-width*y)
     }
    }
-   P.needsUpdate=true;g.computeVertexNormals()
+   P.needsUpdate=true;refresh(g)
  }
+}
+// The colour groups share a pair of streamed buffers. Sweep writers keep
+// their individual views so each tuft still follows its own spline.
+function brush(root,locks){
+ const buckets=new Map(),dirty=[]
+ for(let a of locks){
+  const o=(a.hair||a.sweepLine).o
+  const key=o.material.id*4+Number(o.castShadow)*2+Number(o.receiveShadow)
+  if(!buckets.has(key))buckets.set(key,[])
+  buckets.get(key).push(o)
+ }
+ for(let items of buckets.values()){
+  const first=items[0],geom=new T.BufferGeometry()
+  for(let key of ['position','normal','uv']){
+   let size=first.geometry.attributes[key].itemSize,n=items.reduce((n,o)=>n+o.geometry.attributes[key].array.length,0)
+   let buf=new Float32Array(n),off=0
+   for(let o of items){
+    const src=o.geometry.attributes[key],next=off+src.array.length
+    buf.set(src.array,off);src.array=buf.subarray(off,next);off=next
+   }
+   let attr=new T.BufferAttribute(buf,size)
+   if(key!=='uv'){attr.setUsage(T.DynamicDrawUsage);dirty.push(attr)}
+   geom.setAttribute(key,attr)
+  }
+  let ix=[],offset=0
+  for(let o of items){
+   for(let j of o.geometry.index.array)ix.push(offset+j)
+   offset+=o.geometry.attributes.position.count;o.removeFromParent()
+  }
+  geom.setIndex(ix)
+  const stream=mesh(root,geom,first.material,0,0,0,first.castShadow)
+  stream.frustumCulled=false;stream.receiveShadow=first.receiveShadow;stream.matrixAutoUpdate=false
+ }
+ return ()=>{for(let a of dirty)a.needsUpdate=true}
 }
 export function crest(root,k){
  let m=sweep(root,k.bay,28,40,1.32,1.56)
@@ -75,7 +110,7 @@ export function crest(root,k){
    let hair=sweep(root,[k.black,k.black,k.dark,k.curl,k.tip][i%17===2?4:Math.floor(rnd(0,4))],13,5,1,1,false)
    locks.push({hair,t,side,r:rnd(.694,1.219),j:rnd(0,tau),w:rnd(.007,.018)})
  }
- const hairs=flyaways(root,locks,13,7)
+ const hairs=flyaways(root,locks,13,7),signal=brush(root,locks)
  const width=t=>.191-.071*t+.032*sin(t*pi)
  const depth=t=>.252-.135*t+.062*sin(t*pi)
  return (b,q)=>{
@@ -93,7 +128,7 @@ export function crest(root,k){
     let l=a.clone().add(V(side*(.152+.018*r+.019*cos(j)),-r*(.179-.072*t)+1.4*f,-.225*r-.028*cos(u)))
     hair.set([a,c,d,l],x=>w*(1-x*x),x=>.012*(1-x),V(0,1,0))
    }
-   hairs(q.t)
+   signal();hairs(q.t)
  }
 }
 export function train(root,k){
@@ -102,7 +137,7 @@ export function train(root,k){
  let sweepLine=sweep(root,[k.black,k.dark,k.black,k.curl,k.tip][i%9===1?4:i%4],12,5,1,1,i%3===0)
  locks.push({sweepLine,r:rnd(.8,1.1),x:rnd(-.086,.086),y:rnd(-.075,.069),j:rnd(0,tau)})
  }
- const fibres=flyaways(root,locks,12,15,true)
+ const fibres=flyaways(root,locks,12,15,true),signal=brush(root,locks)
  return (b,q)=>{
  let start=b.place(0,.223,-.899)
  for(let {sweepLine:s,r,x,y,j} of locks){
@@ -111,6 +146,6 @@ export function train(root,k){
  let pt=(u,d,h)=>start.clone().add(V(x*u+w*u*u+.113*sin(f*.63-u*4)*u+stream*u,y*u+h*r-.081*sin(f-u*4)*u,d*r))
  s.set([start,pt(.3,-.155,.0),pt(.64,-.338,-.131),pt(.83,-.59,-.267),pt(1,-.838,-.493-.075*sin(6*t+4*x)),pt(1.11,-1.197,-.667+y+stream*4-.106*sin(6*t-.72+4*x))],u=>.038*(.82+.31*sin(u*pi))*(1-u**3),u=>.031*(1-u*u))
  }
- fibres(q.t)
+ signal();fibres(q.t)
  }
 }

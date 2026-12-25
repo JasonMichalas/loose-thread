@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,mesh,group,pi,tau,sin,cos,clamp,sat,mix} from './foundry.js'
 import {grid,weldSeam} from './forms.js'
 // Smooth a short list of control loops into a continuous contour.
@@ -33,9 +34,12 @@ export function sweep(p,m,steps,sides=8,u=1,v=1,cast=true){
  o.frustumCulled=false
  let row=Array.from({length:sides+1},(_,i)=>[sin(tau*i/sides),cos(tau*i/sides)])
  let y=V(),x=V(),z=V(),tmp=V()
+ // Reuse spline inputs and sample vectors, including on the long reins.
+ const pts=Array.from({length:steps+1},()=>V())
+ const curve=new T.CatmullRomCurve3([],false,'catmullrom',.45)
  function set(path,r1,r2=r1,axis=V(1,0,0)){
-  let curve=new T.CatmullRomCurve3(path,false,'catmullrom',.45)
-  let pts=curve.getPoints(steps)
+  curve.points=path
+  for(let i=0;i<=steps;i++)curve.getPoint(i/steps,pts[i])
   x.copy(axis)
   for(let i=0;i<=steps;i++){
    let c=pts[i],a=pts[Math.max(0,i-1)],b=pts[Math.min(steps,i+1)],t=i/steps
@@ -50,7 +54,7 @@ export function sweep(p,m,steps,sides=8,u=1,v=1,cast=true){
     P.setXYZ(i*(sides+1)+j,tmp.x,tmp.y,tmp.z)
    }
   }
-  P.needsUpdate=true;g.computeVertexNormals();weldSeam(g,sides,steps)
+  P.needsUpdate=true;refresh(g);weldSeam(g,sides,steps)
  }
  return {o,set}
 }

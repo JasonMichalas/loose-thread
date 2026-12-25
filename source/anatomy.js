@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,group,mesh,mat,oval,box,rod,thread,drum,pi,tau,cos,sin,fade,mix,sat,clamp,seeded,bake} from './foundry.js'
 import {grid,tor,spun} from './forms.js'
 import {dyed as finish} from './cloth.js'
@@ -11,7 +12,7 @@ function surface(data) {
  g.setAttribute('position',new T.Float32BufferAttribute(data.p,3))
  g.setAttribute('uv',new T.Float32BufferAttribute(data.st,2))
  g.setIndex(data.index)
- g.computeVertexNormals()
+ refresh(g)
  return g
 }
 function skin(color) {
@@ -48,7 +49,7 @@ export function castHand(p,k){
    let a=keys[idx],b=keys[idx+1],p=keys[Math.max(0,idx-1)],f=keys[Math.min(8,idx+2)]
    let w1=u*u*(3-2*u),w2=.5*u*(1-u)*(1-u),w3=.5*u*u*(u-1)
    for(let j=0;j<a.length;j++)P.array[j]=a[j]+(b[j]-a[j])*w1+(b[j]-p[j])*w2+(f[j]-a[j])*w3
-   g.computeVertexNormals()
+   refresh(g)
    P.needsUpdate=true;last=closure
   }
   if(Math.abs(curve-closure)>.001||Math.abs(pressure-closure*tension)>.011){
@@ -84,7 +85,7 @@ export function faceCast(parent,k){
    P.setX(i,x*(1+.043*cheek+.049*fade(-45,-76,y)))
    P.setZ(i,z-2.69*cheek+1.92*fade(-91,-109,z)*fade(-49,-35,y))
  }
- data.computeVertexNormals()
+ refresh(data)
  const active=[],m=skin(0xca9074),actor=mesh(root,data,m)
  const dark=mat(0x392b24,.681),brow=mat(0x56493f,.76),tear=mat(0x552d27,.62)
  for(let j=0;j<P.count;j++){
@@ -176,7 +177,7 @@ export function faceCast(parent,k){
    P.setY(i,y+squint-drop*mouth*.61+raise*stress+wince)
    P.setZ(i,z-Math.abs(squint)*.219+.234*drop*mouth-1.397*lip*fade(.33,3,Math.abs(gap))+.16*wince)
   }
-  P.needsUpdate=true;data.computeVertexNormals()
+  P.needsUpdate=true;refresh(data)
  }
 }
 const matte=mat(0x99533e,.912)

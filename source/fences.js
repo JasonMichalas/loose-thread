@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,mat,group,mesh,pane,pi,tau,sin,cos,mix,clamp,sat,seeded,paint,noise,fade,bump,thread,oval,bake,rod,drum,box} from './foundry.js'
 import {shape,sweep,point,link} from './workshop.js'
 import {grid,tor,weldSeam} from './forms.js'
@@ -14,7 +15,7 @@ export function stones(p,k,rng,list,weight=1){
    let shape=(v)=>Math.sign(v)*Math.pow(Math.abs(v),.671)*r
    pos.setXYZ(i,shape(x),shape(y),shape(z))
  }
- g.computeVertexNormals()
+ refresh(g)
  let o=scatter(p,g,k.stone,list,true)
  return o
 }

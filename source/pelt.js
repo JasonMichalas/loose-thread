@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,group,mat,mesh,pi,tau,sin,cos,sat,mix,clamp,fade,bump,box,oval,drum,rod,thread,paint,bake,seeded} from './foundry.js'
 import {grid,tor,spun,weldSeam} from './forms.js'
 import {shape,link,sweep,point,sample} from './workshop.js'
@@ -100,7 +101,7 @@ function longSkin(root,k,fore,white){
     pos.setXYZ(j*(n+1)+i,x+r,y+dy*zr,z+dz*zr)
    }
   }
-  pos.needsUpdate=true;g.computeVertexNormals();weldSeam(g,n,steps)
+  pos.needsUpdate=true;refresh(g);weldSeam(g,n,steps)
   let normal=g.attributes.normal
   for(let r=25;r<=steps;r++)for(let i=0;i<=n;i++){
    let k=r*(n+1)+i

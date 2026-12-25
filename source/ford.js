@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,mat,group,mesh,pane,pi,tau,sin,cos,mix,clamp,sat,seeded,paint,noise,fade,bump,thread,oval,bake,rod,drum,box} from './foundry.js'
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
 import {grid} from './forms.js'
@@ -131,7 +132,7 @@ export function loch(scene,panels,sky,horse,master){
     let h=f*factor*speed*(.063+.096*l+.044*sin(a*7)+.049*twist+.046*sin(a*3+e.leg))
     attr.setXYZ(k++,sin(a)*r*(.73+.51*t),h,cos(a)*r*.9-t*.67)
   }
-  attr.needsUpdate=true;wave.computeVertexNormals()
+  attr.needsUpdate=true;refresh(wave)
  }
  return {reflector,update(q,log,b){
   root.visible=q.s>123&&q.s<261

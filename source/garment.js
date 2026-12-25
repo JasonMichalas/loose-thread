@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,group,mat,mesh,pi,tau,sin,cos,sat,mix,clamp,fade,bump} from './foundry.js'
 import {grid} from './forms.js'
 import {sweep,point} from './workshop.js'
@@ -34,7 +35,7 @@ export function flaps(root,cloth,edge,braid,s){
     if(i===0)lip.push(pt)
    }
   }
-  P.needsUpdate=true;g.computeVertexNormals()
+  P.needsUpdate=true;refresh(g)
   hem.set(corners,.0042);cord.set(piping,.00175);binding.set(lip,.0033)
  }
 }

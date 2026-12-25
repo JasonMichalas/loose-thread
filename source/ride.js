@@ -90,6 +90,11 @@ function render(q,mode){
  renderer.render(world,camera)
  return {t:q.t,s:q.s,tris:renderer.info.render.triangles,calls:renderer.info.render.calls}
 }
+// Invisible panels never contribute to the main or reflected draws.
+ // When they return we update the whole branch, including static children.
+const update=T.Object3D.prototype.updateMatrixWorld
+function activeBranch(force){if(this.visible)update.call(this,true)}
+for(let a of [...herd.troupe,...field.panels])a.root.updateMatrixWorld=activeBranch
 const sound=audioRig()
 if(capture){
  window.poseAt=(i,mode)=>render(track.frames[clamp(i,0,3600)],mode)

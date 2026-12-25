@@ -11,7 +11,7 @@ export function scatter(p,geometry,m,poses,cast=false){
    w.position.copy(v);w.scale.set(r,h,d);w.rotation.set(rx,y,rz,'YXZ');w.updateMatrix()
    o.setMatrixAt(i,w.matrix);o.setColorAt(i,c.set(col).multiplyScalar(l))
  }
- p.add(o);o.castShadow=cast;o.receiveShadow=true;o.computeBoundingSphere();o.boundingSphere.radius+=1
+ p.add(o);o.matrixAutoUpdate=false;o.castShadow=cast;o.receiveShadow=true;o.computeBoundingSphere();o.boundingSphere.radius+=1
  return o
 }
 function plant(kind,seed){

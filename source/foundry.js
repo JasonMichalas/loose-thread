@@ -48,7 +48,7 @@ export function bake(p){
  g.applyMatrix4(o.matrix);g.clearGroups()
  if(!dict.has(o.material))dict.set(o.material,[])
  dict.get(o.material).push(g);p.remove(o)}
- for(let [m,gs] of dict){let g=mergeGeometries(gs,false);mesh(p,g,m);for(let old of gs)old.dispose()}
+ for(let [m,gs] of dict){let g=mergeGeometries(gs,false);let batch=mesh(p,g,m);batch.matrixAutoUpdate=false;for(let old of gs)old.dispose()}
 }
 export const soft=typeof document==="undefined"?null:paint(96,96,g=>{let b=g.createRadialGradient(48,48,1,48,48,48);for(let [pos,a] of [[0,1],[.3,.73],[.69,.2],[1,0]])b.addColorStop(pos,'rgba(255,255,255,'+a+')');g.fillStyle=b;g.fillRect(0,0,96,96)})
 export function contact(p,x,y,z,w,d,a){

@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,mat,group,mesh,pane,pi,tau,sin,cos,mix,clamp,sat,seeded,paint,noise,fade,bump,thread,oval,bake,rod,drum,box} from './foundry.js'
 import {shape,sweep,point,link} from './workshop.js'
 import {grid,tor,weldSeam} from './forms.js'
@@ -98,7 +99,7 @@ function sewAcross(parent,panel,key,i,g,materials){
      attr.setXYZ(index,shade*mix(c[0],e[0],colored),shade*mix(c[1],e[1],colored),shade*mix(c[2],e[2],colored))
     }
   }
-  P.needsUpdate=attr.needsUpdate=true;main.computeVertexNormals()
+  P.needsUpdate=attr.needsUpdate=true;refresh(main)
   for(let {d,a,stripe} of ribbons){
    let pts=Array.from({length:25},(_,k)=>{
     let v=k/24

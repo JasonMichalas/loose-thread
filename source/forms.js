@@ -1,3 +1,4 @@
+import {refresh} from './refresh.js'
 import {T,V,pi,tau,mesh,sin,cos,clamp,sat,mix} from './foundry.js'
 // Custom loft with periodic perimeter and independent UV scale. An up vector along the path and the local X direction define screen-facing shoulders.
 export function grid(n,m,fn,flip=false,s=1,t=1){
@@ -9,7 +10,7 @@ export function grid(n,m,fn,flip=false,s=1,t=1){
   if(j&&i){let l=k-n-2,h=k-n-1
    if(flip)ix.push(l,k,h,l,k-1,k);else ix.push(l,h,k,l,k,k-1)}
  }
- g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g
+ g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(ix);refresh(g);return g
 }
 // Circular cross sections about Y. Each row is [y, x radius, z radius, x shift, z shift, rotation, corrugation].
 export function spun(p,m,rows,n=24,e=1,s=1,t=1){
@@ -52,7 +53,7 @@ export function strip(parent,mat,radii,count=16,exp=1){
    let [w,h=w]=radii[i]
    for(let j=0;j<=count;j++){let [s,t]=circles[j];P.setXYZ(i*(count+1)+j,c[0]+s*w,c[1]-t*h*dz/d,c[2]+t*h*dy/d)}
   }
-  P.needsUpdate=true;g.computeVertexNormals();weldSeam(g,count,radii.length-1);g.computeBoundingSphere()
+  P.needsUpdate=true;refresh(g);weldSeam(g,count,radii.length-1);g.computeBoundingSphere()
  }
  return {o,set}
 }
